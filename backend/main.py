@@ -169,14 +169,15 @@ def _send_email_notification(req: ContactRequest, created_at: str) -> None:
             headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {resend_key}",
+                "User-Agent": "Portfolio-FastAPI/1.0",
             },
             method="POST",
         )
         try:
             with urllib.request.urlopen(request, timeout=10):
                 return
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[email] Resend delivery failed: {exc}")
 
     # Option 2: Standard SMTP (e.g. Gmail App Password)
     smtp_user = os.getenv("SMTP_USER", "").strip()
